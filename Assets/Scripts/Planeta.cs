@@ -19,9 +19,11 @@ public class Planeta : MonoBehaviour
     public List<Transform> localExercito;
     //public List<List<Transform>> exercitos;
     public bool emCombate = false;
+    public bool ocupado = false;
 
     public List<Transform> inimigos;
     [SerializeField] public TMP_Text textoUI;
+    [SerializeField] public TMP_Text letreiroExercicitos;
 
     public Transform orbita;
     
@@ -47,10 +49,20 @@ public class Planeta : MonoBehaviour
 
         }
 
-        textoUI.text = localExercito[partida.planetas[indicePlaneta].dono].childCount.ToString();
+        //textoUI.text = localExercito[partida.planetas[indicePlaneta].dono].childCount.ToString();
     }
 
-    public void definirTime(int indice, Partida partidaNova)
+    public void mudarTime(int novoDono)
+    {
+        partida.planetas[indicePlaneta].dono = novoDono;
+        ObjJogador jogador = partida.jogadores[novoDono];
+
+        textoUI.color = jogador.cor;
+        this.gameObject.transform.GetComponent<MeshRenderer>().material.color = jogador.cor;
+        partida.jogadores[novoDono].totalMaximoExercito += partida.planetas[indicePlaneta].maximoExercito;
+    }
+
+    public void configurarPlaneta(int indice, Partida partidaNova)
     {
         indicePlaneta = indice;
         partida = partidaNova;
@@ -71,8 +83,9 @@ public class Planeta : MonoBehaviour
 
             textoUI.color = jogador.cor;
             this.gameObject.transform.GetComponent<MeshRenderer>().material.color = jogador.cor;
-            textoUI.text = localExercito[planeta.dono].childCount.ToString();
+            partida.jogadores[planeta.dono].totalMaximoExercito += planeta.maximoExercito;
         }
+        textoUI.text = planeta.maximoExercito.ToString();
         
 
     }
@@ -82,6 +95,7 @@ public class Planeta : MonoBehaviour
         List<ObjExercito> qtNaves=new List<ObjExercito>();
 
         orbita.Rotate(eixoRotacao * velocidadeRotacao * Time.deltaTime);
+        letreiroExercicitos.text="";
         for(int i=0; i < localExercito.Count; i++)
         {
             if (localExercito[i].childCount > 0)
@@ -90,6 +104,7 @@ public class Planeta : MonoBehaviour
                 qtNave.dono = i;
                 qtNave.tamanho = localExercito[i].childCount;
                 qtNaves.Add(qtNave);
+                letreiroExercicitos.text+=qtNave.dono+": "+qtNave.tamanho+"\n";
             }
         }
         if (qtNaves.Count >= 2)
@@ -98,6 +113,16 @@ public class Planeta : MonoBehaviour
         }
         else
         {
+            if(qtNaves.Count==1){
+                if(qtNaves[0].dono != partida.planetas[indicePlaneta].dono)
+                {
+                    ocupado = true;
+                }
+            }
+            else
+            {
+                ocupado = false;
+            }
             emCombate = false;
         }
         if (emCombate)
@@ -109,14 +134,23 @@ public class Planeta : MonoBehaviour
                 for(int i=0; i < qtNaves.Count; i++)
                 {
                     Destroy(localExercito[qtNaves[i].dono].GetChild(0).gameObject);
+                    partida.jogadores[qtNaves[i].dono].totalExercito--;
+                    //qtNaves[i].tamanho-=1;
+                    //if(qtNaves[i].tamanho == 0)
+                    //{
+                    //    qtNaves.Remove(qtNaves[i]);
+                    //}
+
                 }
+
+                //textoUI.text = localExercito[partida.planetas[indicePlaneta].dono].childCount.ToString();
             }
         }
     }
 
     public void criarNave()
     {
-        if(emCombate && Random.value>0.5f)
+        if(emCombate || ocupado)
         {
             return;
         }
@@ -127,7 +161,8 @@ public class Planeta : MonoBehaviour
         novaNave.transform.GetComponent<Nave>().definirTime(jogador);
         novaNave.transform.parent = localExercito[jogador.codigo];
         
-        textoUI.text = localExercito[partida.planetas[indicePlaneta].dono].childCount.ToString();
+        partida.jogadores[jogador.codigo].totalExercito++;
+        //textoUI.text = localExercito[partida.planetas[indicePlaneta].dono].childCount.ToString();
     }
 
 }

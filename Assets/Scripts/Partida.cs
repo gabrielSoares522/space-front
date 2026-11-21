@@ -10,6 +10,9 @@ public class ObjJogador
     public string nome;
     public Color cor;
     public GameObject objeto;
+    public int totalExercito;
+    public int totalMaximoExercito;
+
 }
 
 [Serializable]
@@ -23,6 +26,7 @@ public class ObjInvasor
 public class ObjPlaneta
 {
     public string categoria;
+    public int maximoExercito= 60;
     public int dono;
 
     public Vector2 posicao;
@@ -47,12 +51,11 @@ public class Partida : MonoBehaviour
         {
             GameObject novoPlaneta = Instantiate(planetaPrefab,new Vector3(planetas[i].posicao.x,0,planetas[i].posicao.y),this.gameObject.transform.rotation);
             planetas[i].objeto = novoPlaneta;
-            novoPlaneta.transform.GetComponent<Planeta>().definirTime(i, this.gameObject.transform.GetComponent<Partida>());
-            
+            novoPlaneta.transform.GetComponent<Planeta>().configurarPlaneta(i, this.gameObject.transform.GetComponent<Partida>());
             
             if (exercitoInicial > 0 && planetas[i].dono>-1)
             {
-                for(int n=0;n< exercitoInicial;n++){
+                for(int n = 0; n < exercitoInicial; n++){
                     novoPlaneta.transform.GetComponent<Planeta>().criarNave();
                 }
             }

@@ -273,6 +273,7 @@ MonoBehaviour:
   mask:
     serializedVersion: 2
     m_Bits: 0
+  barraExercito: {fileID: 1229358992}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -558,21 +559,31 @@ MonoBehaviour:
     nome: jones
     cor: {r: 0.3480331, g: 0.90394944, b: 0.9339623, a: 1}
     objeto: {fileID: 0}
+    totalExercito: 0
+    totalMaximoExercito: 0
   - codigo: 1
     nome: bot
     cor: {r: 0.8490566, g: 0.19553234, b: 0.18823424, a: 1}
     objeto: {fileID: 0}
+    totalExercito: 0
+    totalMaximoExercito: 0
   planetas:
   - categoria: 
+    maximoExercito: 60
     dono: 0
+    vida: 0
     posicao: {x: -3, y: 0}
     objeto: {fileID: 0}
   - categoria: 
+    maximoExercito: 60
     dono: -1
+    vida: 0
     posicao: {x: 0, y: 0}
     objeto: {fileID: 0}
   - categoria: 
+    maximoExercito: 60
     dono: 1
+    vida: 0
     posicao: {x: 3, y: 0}
     objeto: {fileID: 0}
   planetaPrefab: {fileID: 8235736660387279284, guid: 847e4790d2c34b94fa133a5eca5611b5, type: 3}
@@ -684,7 +695,7 @@ GameObject:
   - component: {fileID: 1229358991}
   - component: {fileID: 1229358992}
   m_Layer: 5
-  m_Name: Slider
+  m_Name: Slider percentual exercito
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -762,7 +773,19 @@ MonoBehaviour:
   m_Value: 0.5
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: jogador, Assembly-CSharp
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1398283702
 GameObject:
   m_ObjectHideFlags: 0

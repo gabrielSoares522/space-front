@@ -554,40 +554,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ab0beff8a91d3641856368616137c1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::partida
-  jogadores:
-  - codigo: 0
-    nome: jones
-    cor: {r: 0.3480331, g: 0.90394944, b: 0.9339623, a: 1}
-    objeto: {fileID: 0}
-    totalExercito: 0
-    totalMaximoExercito: 0
-  - codigo: 1
-    nome: bot
-    cor: {r: 0.8490566, g: 0.19553234, b: 0.18823424, a: 1}
-    objeto: {fileID: 0}
-    totalExercito: 0
-    totalMaximoExercito: 0
-  planetas:
-  - categoria: 
-    maximoExercito: 60
-    dono: 0
-    vida: 0
-    posicao: {x: -3, y: 0}
-    objeto: {fileID: 0}
-  - categoria: 
-    maximoExercito: 60
-    dono: -1
-    vida: 0
-    posicao: {x: 0, y: 0}
-    objeto: {fileID: 0}
-  - categoria: 
-    maximoExercito: 60
-    dono: 1
-    vida: 0
-    posicao: {x: 3, y: 0}
-    objeto: {fileID: 0}
+  jogadores: []
+  planetas: []
   planetaPrefab: {fileID: 8235736660387279284, guid: 847e4790d2c34b94fa133a5eca5611b5, type: 3}
-  exercitoInicial: 10
+  jogadorPrefab: {fileID: 2850339320045230371, guid: 905b7eca66a86814493c57c8ac3b1dca, type: 3}
+  exercitoInicial: 40
   tempoCriarNave: 1
   cronometro: 0
 --- !u!4 &871020397

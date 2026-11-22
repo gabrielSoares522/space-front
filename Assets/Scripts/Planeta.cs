@@ -63,6 +63,7 @@ public class Planeta : MonoBehaviour
         if(novoDono == -1)
         {
             
+            partida.jogadores[dono].totalMaximoExercito -= maximoExercito;
             textoUI.color = Color.gray;
             this.gameObject.transform.GetComponent<MeshRenderer>().material.color = Color.gray;
         }
@@ -203,7 +204,10 @@ public class Planeta : MonoBehaviour
             return;
         }
         Jogador jogador = partida.jogadores[dono];
-
+        if(jogador.totalExercito>= jogador.totalMaximoExercito)
+        {
+            return;
+        }
         GameObject novaNave = Instantiate(navePrefab,this.gameObject.transform.position,this.gameObject.transform.rotation);   
 
         novaNave.transform.GetComponent<Nave>().definirTime(jogador);

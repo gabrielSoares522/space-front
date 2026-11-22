@@ -22,15 +22,16 @@ public class Nave : MonoBehaviour
     {
         if (seguindo)
         {
-            Vector3 direcao = (novoLocalExercito.position-antigoLocal)/Vector3.Distance(antigoLocal, novoLocalExercito.position);
-            Debug.Log(direcao);
-            transform.Translate(direcao*2*Time.deltaTime,Space.World);
             if (Vector3.Distance(transform.position, novoLocalExercito.position) < 0.2)
             {
                 transform.position = novoLocalExercito.position;
                 transform.parent = novoLocalExercito;
                 seguindo = false;
             }
+            Vector3 direcao = (novoLocalExercito.position-antigoLocal)/Vector3.Distance(antigoLocal, novoLocalExercito.position);
+            
+            transform.Translate(direcao*2*Time.deltaTime,Space.World);
+            
         }
     }
 

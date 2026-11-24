@@ -522,6 +522,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28395fa9fff722e4ead41c13d91347c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::planeta
+  maximoExercito: 60
+  codigoJogador: 0
+  vida: 0
+  posicao: {x: 0, y: 0}
   partida: {fileID: 0}
   indicePlaneta: 0
   navePrefab: {fileID: 5356907632651029303, guid: 03d0e9d24b67b504ba4b581c781242e5, type: 3}
@@ -530,14 +534,14 @@ MonoBehaviour:
   emCombate: 0
   ocupado: 0
   inimigos: []
-  textoUI: {fileID: 3551912681646444235}
+  letreiroExercitoMaximo: {fileID: 3551912681646444235}
   letreiroExercicitos: {fileID: 3633675722808126193}
   letreiroVida: {fileID: 9132118721280885795}
   orbita: {fileID: 5680526889575124380}
   velocidadeRotacao: 10
   eixoRotacao: {x: 0, y: 1, z: 0}
-  cronometro: 0
   tempoAtaque: 0.5
+  corNeutro: {r: 0.5, g: 0.5, b: 0.5, a: 1}
 --- !u!1 &8323350349834245146
 GameObject:
   m_ObjectHideFlags: 0

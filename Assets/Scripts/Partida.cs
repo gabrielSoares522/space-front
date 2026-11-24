@@ -15,94 +15,65 @@ public class Partida : MonoBehaviour
     public GameObject jogadorPrefab;
 
     public int exercitoInicial = 10;
+    public float tempoCriarNave;
+    public float cronometro = 0f;
+
+
+    void AdicionarJogador(Color cor,string nome)
+    {
+        GameObject novoJogador=Instantiate(jogadorPrefab);
+        Jogador novoJogadorScript = novoJogador.GetComponent<Jogador>();
+        novoJogadorScript.codigo = jogadores.Count;
+        novoJogadorScript.nome = nome;
+        novoJogadorScript.cor = cor;
+        
+        jogadores.Add(novoJogadorScript);
+    }
+
+    void AdicionarPlaneta(int codigoJogador, Vector2 posicao)
+    {
+        Quaternion planetaRotacao = new Quaternion();
+        GameObject novoPlaneta = Instantiate(planetaPrefab,new Vector3(posicao.x, 0, posicao.y), planetaRotacao);
+        Planeta novoPlanetaScript = novoPlaneta.GetComponent<Planeta>();
+
+        novoPlanetaScript.configurarPlaneta(codigoJogador,60,this);
+        if(novoPlanetaScript.codigoJogador >-1){
+            for(int n = 0; n < exercitoInicial; n++)
+            {
+                novoPlanetaScript.criarNave();
+            }
+        }
+        planetas.Add(novoPlanetaScript);
+    }
 
     void Start()
     {
         //carregar jogadores(TEMPORARIO)
-        GameObject novoJogador=Instantiate(jogadorPrefab);
-        Jogador novoJogadorScript = novoJogador.GetComponent<Jogador>();
-        novoJogadorScript.codigo = 0;
-        novoJogadorScript.nome = "jones";
-        novoJogadorScript.cor = Color.blue;
-        
-        jogadores.Add(novoJogadorScript);
-        novoJogador=Instantiate(jogadorPrefab);
-        novoJogadorScript = novoJogador.GetComponent<Jogador>();
-        novoJogadorScript.codigo = 0;
-        novoJogadorScript.nome = "carvalho";
-        novoJogadorScript.cor = Color.red;
-        
-        jogadores.Add(novoJogadorScript);
+        AdicionarJogador(Color.cyan,"Jones");
 
-
+        //AdicionarJogador(Color.red,"bot");
         //carregar planetas(TEMPORARIO)
-        Quaternion planetaRotacao = new Quaternion();
-        GameObject novoPlaneta = Instantiate(planetaPrefab,new Vector3(3,0,3), planetaRotacao);
-        Planeta novoPlanetaScript = novoPlaneta.GetComponent<Planeta>();
-
-        novoPlanetaScript.configurarPlaneta(0,0,60,this);
-        if(novoPlanetaScript.dono >-1){
-            for(int n = 0; n < exercitoInicial; n++)
-            {
-                novoPlanetaScript.criarNave();
-            }
-        }
-        planetas.Add(novoPlanetaScript);
-
-        novoPlaneta = Instantiate(planetaPrefab,new Vector3(0,0,0), planetaRotacao);
-        novoPlanetaScript = novoPlaneta.GetComponent<Planeta>();
-
-        novoPlanetaScript.configurarPlaneta(1,-1,60,this);
-        if(novoPlanetaScript.dono >-1){
-            for(int n = 0; n < exercitoInicial; n++)
-            {
-                novoPlanetaScript.criarNave();
-            }
-        }
-        planetas.Add(novoPlanetaScript);
-
-        novoPlaneta = Instantiate(planetaPrefab,new Vector3(-3,0,-3), planetaRotacao);
-        novoPlanetaScript = novoPlaneta.GetComponent<Planeta>();
-
-        novoPlanetaScript.configurarPlaneta(2,1,60,this);
-        if(novoPlanetaScript.dono >-1){
-            for(int n = 0; n < exercitoInicial; n++)
-            {
-                novoPlanetaScript.criarNave();
-            }
-        }
-        planetas.Add(novoPlanetaScript);
-        
-
-        /*for(int i = 0; i < planetas.Count; i++)
+        for(int j = 0; j < jogadores.Count; j++)
         {
-            GameObject novoPlaneta = Instantiate(planetaPrefab,new Vector3(planetas[i].posicao.x,0,planetas[i].posicao.y),this.gameObject.transform.rotation);
-            planetas[i].objeto = novoPlaneta;
-            novoPlaneta.transform.GetComponent<Planeta>().configurarPlaneta(i, this.gameObject.transform.GetComponent<Partida>());
-            
-            if(exercitoInicial > 0 && planetas[i].dono>-1)
-            {
-                for(int n = 0; n < exercitoInicial; n++)
-                {
-                    novoPlaneta.transform.GetComponent<Planeta>().criarNave();
-                }
-            }
-        }*/
+            AdicionarPlaneta(j, new Vector2(UnityEngine.Random.value*16-8,UnityEngine.Random.value*10-5));
+        }
+        for(int p = 0; p < jogadores.Count*3; p++)
+        {
+            AdicionarPlaneta(-1, new Vector2(UnityEngine.Random.value*16-8,UnityEngine.Random.value*10-5));
+        }
+        
     }
-    public float tempoCriarNave;
-    public float cronometro = 0f;
 
     void Update()
     {
-        
         cronometro += Time.deltaTime;
         if(cronometro >= tempoCriarNave)
         {
             cronometro = 0;
             for(int i=0;i< planetas.Count;i++)
             {
-                if(planetas[i].dono!=-1){
-                    //planetas[i].objeto.transform.GetComponent<Planeta>().criarNave();
+                if(planetas[i].codigoJogador!=-1)
+                {
                     planetas[i].criarNave();
                 }
             }

@@ -6,13 +6,13 @@ using TMPro;
 
 public class ObjExercito
 {
-    public int dono;
+    public int codigoJogador;
     public int tamanho;
 }
 public class Planeta : MonoBehaviour
 {
     public int maximoExercito=60;
-    public int dono;
+    public int codigoJogador;
     public float vida=0;
     public Vector2 posicao;
 
@@ -27,7 +27,7 @@ public class Planeta : MonoBehaviour
     public bool ocupado = false;
 
     public List<Transform> inimigos;
-    [SerializeField] public TMP_Text textoUI;
+    [SerializeField] public TMP_Text letreiroExercitoMaximo;
     [SerializeField] public TMP_Text letreiroExercicitos;
     [SerializeField] public TMP_Text letreiroVida;
 
@@ -37,8 +37,11 @@ public class Planeta : MonoBehaviour
     public float velocidadeRotacao;
 
     public Vector3 eixoRotacao = new Vector3(0, 1, 0);
-    public float cronometro = 0f;
+    private float cronometro = 0f;
     public float tempoAtaque = 0.5f;
+
+    public Color corNeutro = Color.gray;
+    
     void Start()
     {
     
@@ -49,39 +52,33 @@ public class Planeta : MonoBehaviour
         int exercito = (int)(localExercito[codigoExercito].childCount*percentualExercito);
         for(int i = exercito-1; i >= 0 ; i--)
         {
-            //localExercito[codigoExercito].GetChild(i).position = alvo.position;
-            //localExercito[codigoExercito].GetChild(i).parent = alvo.GetComponent<Planeta>().localExercito[codigoExercito];
             localExercito[codigoExercito].GetChild(i).GetComponent<Nave>().seguirAlvo(alvo.GetComponent<Planeta>().localExercito[codigoExercito]);
-
         }
-
-        //textoUI.text = localExercito[dono].childCount.ToString();
     }
 
-    public void mudarTime(int novoDono)
+    public void mudarTime(int novoCodigoJogador)
     {
-        if(novoDono == -1)
+        if(novoCodigoJogador == -1)
         {
             
-            partida.jogadores[dono].totalMaximoExercito -= maximoExercito;
-            textoUI.color = Color.gray;
-            this.gameObject.transform.GetComponent<MeshRenderer>().material.color = Color.gray;
+            partida.jogadores[codigoJogador].totalMaximoExercito -= maximoExercito;
+            letreiroExercitoMaximo.color = corNeutro;
+            this.gameObject.transform.GetComponent<MeshRenderer>().material.color = corNeutro;
         }
         else
         {
-            Jogador jogador = partida.jogadores[novoDono];
+            Jogador jogador = partida.jogadores[novoCodigoJogador];
 
-            textoUI.color = jogador.cor;
+            letreiroExercitoMaximo.color = jogador.cor;
             this.gameObject.transform.GetComponent<MeshRenderer>().material.color = jogador.cor;
-            partida.jogadores[novoDono].totalMaximoExercito += maximoExercito;
+            partida.jogadores[novoCodigoJogador].totalMaximoExercito += maximoExercito;
         }
-        dono = novoDono;
+        codigoJogador = novoCodigoJogador;
     }
 
-    public void configurarPlaneta(int indice,int novoDono,int novoExercitoMaximo, Partida partidaNova)
+    public void configurarPlaneta(int novoCodigoJogador,int novoExercitoMaximo, Partida partidaNova)
     {
-        indicePlaneta = indice;
-        dono = novoDono;
+        codigoJogador = novoCodigoJogador;
         maximoExercito = novoExercitoMaximo;
         partida = partidaNova;
         
@@ -93,22 +90,22 @@ public class Planeta : MonoBehaviour
             exercitoNovo.transform.parent = orbita;
             localExercito.Add(exercitoNovo.transform);
         }
-        if(dono==-1)
+        if(codigoJogador==-1)
         {
-            textoUI.color = Color.gray;
-            this.gameObject.transform.GetComponent<MeshRenderer>().material.color = Color.gray;
+            letreiroExercitoMaximo.color = corNeutro;
+            this.gameObject.transform.GetComponent<MeshRenderer>().material.color = corNeutro;
             vida = 0;
         }
         else
         {
             vida = 100;
-            Jogador jogador = partida.jogadores[dono];
+            Jogador jogador = partida.jogadores[codigoJogador];
 
-            textoUI.color = jogador.cor;
+            letreiroExercitoMaximo.color = jogador.cor;
             this.gameObject.transform.GetComponent<MeshRenderer>().material.color = jogador.cor;
-            partida.jogadores[dono].totalMaximoExercito += maximoExercito;
+            partida.jogadores[codigoJogador].totalMaximoExercito += maximoExercito;
         }
-        textoUI.text = maximoExercito.ToString();
+        letreiroExercitoMaximo.text = maximoExercito.ToString();
         letreiroVida.text = vida.ToString();
         
 
@@ -125,10 +122,10 @@ public class Planeta : MonoBehaviour
             if (localExercito[i].childCount > 0)
                 {
                 ObjExercito qtNave = new ObjExercito();
-                qtNave.dono = i;
+                qtNave.codigoJogador = i;
                 qtNave.tamanho = localExercito[i].childCount;
                 qtNaves.Add(qtNave);
-                letreiroExercicitos.text+=qtNave.dono+": "+qtNave.tamanho+"\n";
+                letreiroExercicitos.text+=qtNave.codigoJogador+": "+qtNave.tamanho+"\n";
             }
         }
         if (qtNaves.Count >= 2)
@@ -140,7 +137,7 @@ public class Planeta : MonoBehaviour
         {
             if(qtNaves.Count==1)
             {
-                if(qtNaves[0].dono != dono)
+                if(qtNaves[0].codigoJogador != codigoJogador)
                 {
                     ocupado = true;
                     
@@ -160,8 +157,8 @@ public class Planeta : MonoBehaviour
                 cronometro = 0;
                 for(int i=0; i < qtNaves.Count; i++)
                 {
-                    Destroy(localExercito[qtNaves[i].dono].GetChild(0).gameObject);
-                    partida.jogadores[qtNaves[i].dono].totalExercito--;
+                    Destroy(localExercito[qtNaves[i].codigoJogador].GetChild(0).gameObject);
+                    partida.jogadores[qtNaves[i].codigoJogador].totalExercito--;
                 }
             }
         }
@@ -169,7 +166,7 @@ public class Planeta : MonoBehaviour
         {
             float velocidadeOcupacao = Time.deltaTime*qtNaves[0].tamanho/15;
             
-            if (dono == -1)
+            if (codigoJogador == -1)
             {
                 if(vida < 100)
                 {
@@ -178,7 +175,7 @@ public class Planeta : MonoBehaviour
                 }
                 else
                 {
-                    mudarTime(qtNaves[0].dono);
+                    mudarTime(qtNaves[0].codigoJogador);
                     ocupado = false;
                 }
             }
@@ -203,7 +200,7 @@ public class Planeta : MonoBehaviour
         {
             return;
         }
-        Jogador jogador = partida.jogadores[dono];
+        Jogador jogador = partida.jogadores[codigoJogador];
         if(jogador.totalExercito>= jogador.totalMaximoExercito)
         {
             return;
@@ -211,9 +208,9 @@ public class Planeta : MonoBehaviour
         GameObject novaNave = Instantiate(navePrefab,this.gameObject.transform.position,this.gameObject.transform.rotation);   
 
         novaNave.transform.GetComponent<Nave>().definirTime(jogador);
-        novaNave.transform.parent = localExercito[dono];
+        novaNave.transform.parent = localExercito[codigoJogador];
         
-        partida.jogadores[dono].totalExercito++;
+        partida.jogadores[codigoJogador].totalExercito++;
     }
 
 }

@@ -1,8 +1,12 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using Unity.Netcode;
+using NUnit.Framework;
+//using System.Numerics;
+//using System;
 
-public class Jogador : MonoBehaviour
+public class Jogador : NetworkBehaviour
 {
     public int codigo;
     public string nome;
@@ -20,20 +24,69 @@ public class Jogador : MonoBehaviour
     private Mouse mouse;
 
     private bool clicando = false;
+    private InputAction movimentoAction;
+    private Vector2 movimentoInput;
+
+    private Vector2 movimentar;
+    public float velocidade = 5f;
+    //private CharacterController controller;
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+        cam = GetComponentInChildren<Camera>();
+        if(!IsOwner)
+        {
+            cam.enabled = false;
+            return;
+        }
+
+        //cam = Camera.main;
+        mouse = Mouse.current;
+    }
+    void Awake()
+    {
+        /*controller = GetComponent<CharacterController>();
+        movimentoAction.AddCompositeBinding("2DVector")
+            .With("Up", "<Keyboard>/w")
+            .With("Down", "<Keyboard>/s")
+            .With("Left", "<Keyboard>/a")
+            .With("Right", "<Keyboard>/d");*/
+    }
+
+    void LerEntradas()
+    {
+        //movimentoInput = movimentoAction.ReadValue<Vector2>();
+        //movimentar = Vector2.ClampMagnitude(movimentoInput, 1f);
+    }
+
+    void MovimentarJogador()
+    {
+        Vector3 movimento =new Vector3(movimentar.x,0,movimentar.y);
+
+        movimento = Vector3.ClampMagnitude(movimento, 1f);
+
+        Vector3 movimentoFinal = movimento * velocidade;
+
+        //controller.Move(
+        //    movimentoFinal * Time.deltaTime
+        //);
+    }
 
     void Start()
     {
-        GameObject.FindGameObjectWithTag("barraExercito").GetComponent<Slider>().interactable =true;
+        //GameObject.FindGameObjectWithTag("barraExercito").GetComponent<Slider>().interactable =true;
+        if(!IsOwner)
+            return;
 
-        barraExercito = GameObject.FindGameObjectWithTag("barraExercito").GetComponent<Slider>();
-
-        cam = GetComponentInChildren<Camera>();
-        //cam = Camera.main;
-        mouse = Mouse.current;
+        //barraExercito = GameObject.FindGameObjectWithTag("barraExercito").GetComponent<Slider>();
+        //barraExercito.interactable = true;
     }
 
     void Update()
     {
+        if(!IsOwner)
+            return;
+
         if (mouse == null)
             return;
 
@@ -55,6 +108,10 @@ public class Jogador : MonoBehaviour
             FinalizarSelecao();
             clicando = false;
         }
+
+        //LerEntradas();
+
+        //MovimentarJogador();
     }
 
     void SelecionarPlaneta()
@@ -113,10 +170,10 @@ public class Jogador : MonoBehaviour
 
             if (script != null)
             {
-                script.mover(
+                script.moverExercito(
                     alvo,
                     codigo,
-                    barraExercito.value
+                    0.5f//barraExercito.value
                 );
             }
         }

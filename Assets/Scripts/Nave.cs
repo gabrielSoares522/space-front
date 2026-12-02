@@ -1,6 +1,6 @@
 using UnityEngine;
-
-public class Nave : MonoBehaviour
+using Unity.Netcode;
+public class Nave : NetworkBehaviour
 {
     public int dono;
     float raio = -1f;
